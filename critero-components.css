@@ -1,0 +1,324 @@
+/* ================================================================
+   CRITERO DESIGN SYSTEM v1.1
+   critero-components.css — Component Classes
+
+   Usage:
+     import 'critero-design-system/critero-tokens.css';
+     import 'critero-design-system/critero-components.css';
+
+   All classes use the cr- prefix.
+   Requires critero-tokens.css to be loaded first.
+   ================================================================ */
+
+/* ── Reset baseline ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ── Base body ───────────────────────────────────────────────── */
+body {
+  font-family: var(--cr-font);
+  background: var(--cr-bg);
+  color: var(--cr-text);
+  font-size: var(--cr-size-base);
+  line-height: var(--cr-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BUTTONS
+   .cr-btn + .cr-btn-{primary|secondary|ghost|danger}
+   .cr-btn-{sm|lg} for size modifiers
+═══════════════════════════════════════════════════════════════ */
+.cr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+  padding: 0 14px;
+  height: 34px;
+  font-family: var(--cr-font);
+  font-size: var(--cr-size-sm);
+  font-weight: var(--cr-weight-medium);
+  letter-spacing: -0.01em;
+  border-radius: var(--cr-radius-lg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--cr-ease-normal);
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.cr-btn:disabled         { opacity: 0.38; cursor: not-allowed; pointer-events: none; }
+.cr-btn-sm               { height: 28px; padding: 0 10px; font-size: var(--cr-size-xs); border-radius: var(--cr-radius-md); }
+.cr-btn-lg               { height: 42px; padding: 0 20px; font-size: var(--cr-size-md); border-radius: var(--cr-radius-xl); }
+
+.cr-btn-primary          { background: var(--cr-primary); color: var(--cr-text-on-primary); border-color: var(--cr-primary); }
+.cr-btn-primary:hover:not(:disabled) { background: var(--cr-primary-hover); box-shadow: var(--cr-shadow-primary); }
+
+.cr-btn-secondary        { background: var(--cr-surface-raised); color: var(--cr-text); border-color: var(--cr-border-strong); }
+.cr-btn-secondary:hover:not(:disabled) { background: var(--cr-surface-overlay); }
+
+.cr-btn-ghost            { background: transparent; color: var(--cr-text-muted); border-color: transparent; }
+.cr-btn-ghost:hover:not(:disabled) { background: var(--cr-primary-muted); color: var(--cr-primary); }
+
+.cr-btn-danger           { background: var(--cr-danger-muted); color: var(--cr-danger); border-color: transparent; }
+.cr-btn-danger:hover:not(:disabled) { background: var(--cr-danger); color: white; }
+
+/* ═══════════════════════════════════════════════════════════════
+   FORMS
+   .cr-field > .cr-label + .cr-input + .cr-hint|.cr-error-msg
+═══════════════════════════════════════════════════════════════ */
+.cr-field     { margin-bottom: var(--cr-space-4); }
+
+.cr-label {
+  display: block;
+  font-size: var(--cr-size-sm);
+  font-weight: var(--cr-weight-medium);
+  color: var(--cr-text);
+  margin-bottom: var(--cr-space-2);
+}
+
+.cr-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--cr-space-3);
+  font-family: var(--cr-font);
+  font-size: var(--cr-size-sm);
+  color: var(--cr-text);
+  background: var(--cr-surface);
+  border: 1px solid var(--cr-border-strong);
+  border-radius: var(--cr-radius-lg);
+  transition: border-color var(--cr-ease-normal), box-shadow var(--cr-ease-normal);
+  outline: none;
+  appearance: none;
+}
+.cr-input::placeholder    { color: var(--cr-text-subtle); }
+.cr-input:focus           { border-color: var(--cr-primary); box-shadow: 0 0 0 3px var(--cr-primary-ring); }
+.cr-input:disabled        { opacity: 0.4; cursor: not-allowed; background: var(--cr-surface-raised); }
+.cr-input--error          { border-color: var(--cr-danger); }
+.cr-input--error:focus    { box-shadow: 0 0 0 3px rgba(192,88,72,0.20); }
+
+.cr-select                { cursor: pointer; }
+
+.cr-hint      { font-size: var(--cr-size-xs); color: var(--cr-text-muted); margin-top: var(--cr-space-1); }
+.cr-error-msg { font-size: var(--cr-size-xs); color: var(--cr-danger);     margin-top: var(--cr-space-1); }
+
+/* ═══════════════════════════════════════════════════════════════
+   BADGES
+   .cr-badge + .cr-badge-{neutral|primary|success|warning|danger|info}
+═══════════════════════════════════════════════════════════════ */
+.cr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: var(--cr-weight-semibold);
+  border-radius: var(--cr-radius-full);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.cr-badge-neutral { background: var(--cr-surface-overlay); color: var(--cr-text-muted); border-color: var(--cr-border-strong); }
+.cr-badge-primary { background: var(--cr-primary-muted);  color: var(--cr-primary);    border-color: var(--cr-primary-ring); }
+.cr-badge-success { background: var(--cr-success-muted);  color: var(--cr-success); }
+.cr-badge-warning { background: var(--cr-warning-muted);  color: var(--cr-warning); }
+.cr-badge-danger  { background: var(--cr-danger-muted);   color: var(--cr-danger); }
+.cr-badge-info    { background: var(--cr-info-muted);     color: var(--cr-info); }
+
+/* ═══════════════════════════════════════════════════════════════
+   CARD
+   .cr-card > .cr-card-header + .cr-card-body + .cr-card-footer
+═══════════════════════════════════════════════════════════════ */
+.cr-card {
+  background: var(--cr-surface);
+  border: 1px solid var(--cr-border);
+  border-radius: var(--cr-radius-xl);
+  overflow: hidden;
+}
+.cr-card-header {
+  padding: 14px var(--cr-space-5);
+  border-bottom: 1px solid var(--cr-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-space-3);
+}
+.cr-card-body   { padding: var(--cr-space-5); }
+.cr-card-footer {
+  padding: 10px var(--cr-space-5);
+  border-top: 1px solid var(--cr-border);
+  background: var(--cr-surface-raised);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-space-3);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ALERTS
+   .cr-alert + .cr-alert-{info|success|warning|danger}
+═══════════════════════════════════════════════════════════════ */
+.cr-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cr-space-3);
+  padding: var(--cr-space-3) var(--cr-space-4);
+  border-radius: var(--cr-radius-lg);
+  border: 1px solid transparent;
+  font-size: var(--cr-size-sm);
+  line-height: var(--cr-leading-relaxed);
+}
+.cr-alert > svg       { margin-top: 1px; flex-shrink: 0; }
+.cr-alert-info        { background: var(--cr-info-muted);    color: var(--cr-info);    border-color: rgba(58,104,120,0.20); }
+.cr-alert-success     { background: var(--cr-success-muted); color: var(--cr-success); border-color: rgba(74,122,53,0.20); }
+.cr-alert-warning     { background: var(--cr-warning-muted); color: var(--cr-warning); border-color: rgba(160,120,40,0.20); }
+.cr-alert-danger      { background: var(--cr-danger-muted);  color: var(--cr-danger);  border-color: rgba(138,56,40,0.20); }
+
+/* ═══════════════════════════════════════════════════════════════
+   TABLE
+   .cr-table > thead > tr > th  +  tbody > tr > td
+═══════════════════════════════════════════════════════════════ */
+.cr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--cr-size-sm);
+}
+.cr-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: var(--cr-weight-bold);
+  color: var(--cr-text-muted);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--cr-border);
+}
+.cr-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--cr-border-subtle);
+  color: var(--cr-text);
+  vertical-align: middle;
+}
+.cr-table tr:last-child td      { border-bottom: none; }
+.cr-table tbody tr              { transition: background var(--cr-ease-fast); }
+.cr-table tbody tr:hover td     { background: var(--cr-surface-raised); }
+
+/* ═══════════════════════════════════════════════════════════════
+   TOGGLE / SWITCH
+   <div class="cr-toggle on" onClick={toggle} />
+═══════════════════════════════════════════════════════════════ */
+.cr-toggle {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  background: var(--cr-border-strong);
+  border-radius: var(--cr-radius-full);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--cr-ease-normal);
+}
+.cr-toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  transition: transform var(--cr-ease-bounce);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.cr-toggle.on          { background: var(--cr-primary); }
+.cr-toggle.on::after   { transform: translateX(18px); }
+
+/* ═══════════════════════════════════════════════════════════════
+   AI CHAT
+   .cr-chat > .cr-chat-msg.cr-chat-msg--{ai|user}
+     > .cr-avatar.cr-avatar-{ai|user}
+     > .cr-chat-bubble[.cr-chat-bubble--user]
+═══════════════════════════════════════════════════════════════ */
+.cr-chat          { display: flex; flex-direction: column; gap: var(--cr-space-4); }
+.cr-chat-msg      { display: flex; gap: var(--cr-space-3); max-width: 82%; }
+.cr-chat-msg--user { margin-left: auto; flex-direction: row-reverse; }
+
+.cr-chat-bubble {
+  padding: 10px 14px;
+  border-radius: var(--cr-radius-xl) var(--cr-radius-xl) var(--cr-radius-xl) var(--cr-radius-sm);
+  font-size: var(--cr-size-sm);
+  line-height: var(--cr-leading-relaxed);
+  background: var(--cr-surface-overlay);
+  border: 1px solid var(--cr-border);
+}
+.cr-chat-bubble--user {
+  background: var(--cr-primary);
+  color: white;
+  border-color: var(--cr-primary);
+  border-radius: var(--cr-radius-xl) var(--cr-radius-xl) var(--cr-radius-sm) var(--cr-radius-xl);
+}
+
+.cr-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: var(--cr-weight-bold);
+}
+.cr-avatar-ai   { background: var(--cr-primary-muted); color: var(--cr-primary); }
+.cr-avatar-user { background: var(--cr-surface-overlay); color: var(--cr-text-muted); border: 1px solid var(--cr-border); }
+
+.cr-typing      { display: flex; gap: 4px; align-items: center; padding: 4px 2px; }
+.cr-typing-dot  {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--cr-text-subtle);
+  animation: crTyping 1.3s ease infinite;
+}
+.cr-typing-dot:nth-child(2) { animation-delay: 0.18s; }
+.cr-typing-dot:nth-child(3) { animation-delay: 0.36s; }
+@keyframes crTyping {
+  0%,80%,100% { opacity: 0.3; transform: scale(0.8); }
+  40%         { opacity: 1;   transform: scale(1); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LOADING STATES
+═══════════════════════════════════════════════════════════════ */
+.cr-spinner {
+  width: 20px; height: 20px;
+  border: 2px solid var(--cr-border);
+  border-top-color: var(--cr-primary);
+  border-radius: 50%;
+  animation: crSpin 0.65s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes crSpin { to { transform: rotate(360deg); } }
+
+.cr-skeleton {
+  border-radius: var(--cr-radius-md);
+  background: linear-gradient(
+    90deg,
+    var(--cr-border-subtle) 25%,
+    var(--cr-border) 50%,
+    var(--cr-border-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: crShimmer 1.6s infinite;
+}
+@keyframes crShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MISC
+═══════════════════════════════════════════════════════════════ */
+.cr-divider {
+  border: none;
+  border-top: 1px solid var(--cr-border);
+  margin: var(--cr-space-6) 0;
+}

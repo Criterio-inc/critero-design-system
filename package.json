@@ -1,0 +1,46 @@
+{
+  "name": "critero-design-system",
+  "version": "1.1.0",
+  "description": "Critero Design System — Tech & AI focused React component styles. Natural palette: forest green, sand, warm black.",
+  "keywords": ["design-system", "react", "css", "ai", "tech", "lucide"],
+  "author": "Critero-app-design",
+  "license": "MIT",
+  "main": "index.js",
+  "module": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "critero-tokens.css",
+    "critero-components.css",
+    "theme.ts",
+    "index.ts",
+    "index.d.ts",
+    "CLAUDE.md",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./index.ts",
+    "./tokens":     "./critero-tokens.css",
+    "./components": "./critero-components.css",
+    "./theme":      "./theme.ts"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "lucide-react": { "optional": true },
+    "lucide-react-motion": { "optional": true }
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Criterio-inc/critero-design-system"
+  },
+  "homepage": "https://github.com/Criterio-inc/critero-design-system#readme",
+  "bugs": "https://github.com/Criterio-inc/critero-design-system/issues",
+  "scripts": {
+    "prepublishOnly": "echo 'Ready to publish critero-design-system'"
+  }
+}
