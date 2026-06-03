@@ -3,11 +3,15 @@
 ## Setup
 
 ```bash
+# Installera designsystemet från GitHub (funkar i alla projekt, även moln-byggen)
+npm install github:Criterio-inc/critero-design-system
+
 # Google Fonts (i HTML-head)
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 # Tokens (importera alltid först)
-import './critero-tokens.css';
+import 'critero-design-system/critero-tokens.css';
+import 'critero-design-system/critero-components.css';
 
 # Lucide icons — välj ett av:
 npm install lucide-react          # standard, statiska ikoner

@@ -4,9 +4,20 @@ Tech & AI React component styles. Palette: forest green, sand, warm black.
 
 ## Install
 
+Distribueras via GitHub (inte npm-registret) — funkar i alla projekt, även moln-byggen:
+
 ```bash
-npm install critero-design-system
+npm install github:Criterio-inc/critero-design-system
 npm install lucide-react-motion
+```
+
+Uppdatera till senaste i ett projekt: `npm update critero-design-system`
+
+### Ren HTML (utan npm) — via CDN
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Criterio-inc/critero-design-system@main/critero-tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Criterio-inc/critero-design-system@main/critero-components.css">
 ```
 
 ## Setup
