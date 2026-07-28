@@ -1,181 +1,187 @@
 /**
- * CRITERO DESIGN SYSTEM v1.2
- * theme.ts — TypeScript token constants + types
+ * CRITERO DESIGN SYSTEM v2 — Soft Sprout
+ * theme.ts — tokens som typat objekt
  *
- * Usage:
- *   import { colors, spacing, radii } from 'critero-design-system/theme';
+ *   import { color, font, text, buddy, valjPose } from 'critero-design-system/theme';
+ *
+ * Samma värden som i critero-tokens.css. Behöver du dem i CSS, använd
+ * custom properties. Det här är för när ett värde måste räknas på i
+ * JavaScript, till exempel en progressring eller ett val av maskotpose.
  */
 
-/* ── Colors ─────────────────────────────────────────────────── */
-export const colors = {
-  /* Backgrounds — Dark */
-  dark: {
-    bg:              '#0a0a09',
-    bgSubtle:        '#101010',
-    surface:         '#161614',
-    surfaceRaised:   '#1d1d1a',
-    surfaceOverlay:  '#252520',
-  },
-  /* Backgrounds — Light (Sand) */
-  light: {
-    bg:              '#f0ead8',
-    bgSubtle:        '#e8dfc8',
-    surface:         '#faf6ed',
-    surfaceRaised:   '#f2ebe0',
-    surfaceOverlay:  '#faf6ed',
-  },
-  /* Primary — Forest green */
-  primary: {
-    dark:   '#4a8a62',
-    light:  '#3d6e50',
-    hover:  { dark: '#5fa878', light: '#2e5540' },
-  },
-  /* Text */
-  text: {
-    dark:   '#e4dfc8',
-    light:  '#1a1a12',
-    muted:  { dark: '#9c9a80', light: '#5a5848' },
-    subtle: { dark: '#8f8c74', light: '#6e6a55' },
-  },
-  /* Semantic */
-  success: { dark: '#6aaa50', light: '#4a7a35' },
-  warning: { dark: '#d4a030', light: '#a07828' },
-  danger:  { dark: '#c05848', light: '#8a3828' },
-  info:    { dark: '#5a9aaa', light: '#3a6878' },
+/* ── Färg ───────────────────────────────────────────────────────── */
+
+export const color = {
+  paper: "#FFFDF7",
+  oat: "#F4F2E8",
+
+  sprout100: "#EDF1DF",
+  sprout200: "#DCE3C6",
+  sprout400: "#A8BC72",
+  sprout600: "#7C8C46",
+  sprout800: "#5C6832",
+
+  ink: "#3F4630",
+  inkMuted: "#5F6350",
+  inkFaint: "#98957F",
+  hairline: "#E4DFCF",
+
+  blush100: "#FBE3DF",
+  blush400: "#F0A79C",
+  blush700: "#C4675A",
+  blushInk: "#8A4335",
+
+  honey100: "#FBF0D6",
+  honey400: "#E8C46A",
+  honey700: "#9A7420",
+
+  sky100: "#E6EDF2",
+  sky400: "#9FB7C6",
+  sky700: "#4E6A7D",
+
+  /** Texttoner avsedda att ligga på respektive tonad yta. */
+  onBlush: "#A0503F",
+  onHoney: "#8A6718",
 } as const;
 
-/* ── Spacing (4 px base) ─────────────────────────────────────── */
-export const spacing = {
-  1:  '4px',
-  2:  '8px',
-  3:  '12px',
-  4:  '16px',
-  5:  '20px',
-  6:  '24px',
-  8:  '32px',
-  10: '40px',
-  12: '48px',
-  16: '64px',
-  20: '80px',
-  24: '96px',
+/* ── Typografi ──────────────────────────────────────────────────── */
+
+export const font = {
+  display: "'Nunito', system-ui, sans-serif",
+  body: "'Nunito Sans', system-ui, sans-serif",
+  mono: "'IBM Plex Mono', ui-monospace, monospace",
 } as const;
 
-/* ── Border radius ───────────────────────────────────────────── */
-export const radii = {
-  sm:   '4px',
-  md:   '6px',
-  lg:   '8px',
-  xl:   '12px',
-  '2xl': '16px',
-  '3xl': '24px',
-  full: '9999px',
+export const text = {
+  display: { size: 44, lh: 1.05, weight: 800, tracking: "-0.02em" },
+  h1: { size: 32, lh: 1.15, weight: 800, tracking: "-0.01em" },
+  h2: { size: 24, lh: 1.25, weight: 800 },
+  h3: { size: 19, lh: 1.3, weight: 700 },
+  metric: { size: 40, lh: 1, weight: 800, tabular: true },
+  lead: { size: 17, lh: 1.6, weight: 400 },
+  body: { size: 15, lh: 1.7, weight: 400 },
+  small: { size: 13.5, weight: 600 },
+  quote: { size: 18, lh: 1.55, weight: 400, italic: true },
+  label: { size: 11, weight: 400, uppercase: true, tracking: "0.1em" },
+  caption: { size: 10.5, weight: 400, uppercase: true, tracking: "0.1em" },
 } as const;
 
-/* ── Typography ─────────────────────────────────────────────── */
-export const typography = {
-  fonts: {
-    sans: "'Space Grotesk', 'Segoe UI', system-ui, sans-serif",
-    mono: "'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace",
-  },
-  sizes: {
-    xs:   '11px',
-    sm:   '13px',
-    base: '14px',
-    md:   '16px',
-    lg:   '18px',
-    xl:   '20px',
-    '2xl': '24px',
-    '3xl': '30px',
-    '4xl': '36px',
-    '5xl': '48px',
-  },
-  weights: {
-    regular:  400,
-    medium:   500,
-    semibold: 600,
-    bold:     700,
-  },
-  leading: {
-    none:    1,
-    tight:   1.2,
-    snug:    1.375,
-    normal:  1.5,
-    relaxed: 1.65,
-  },
+/* ── Mått ───────────────────────────────────────────────────────── */
+
+export const space = [0, 4, 8, 12, 16, 24, 32, 48, 64] as const;
+
+export const radius = {
+  input: 8,
+  card: 12,
+  inset: 16,
+  panel: 20,
+  pill: 999,
 } as const;
 
-/* ── Transitions ─────────────────────────────────────────────── */
-export const transitions = {
-  fast:   '100ms ease',
-  normal: '150ms ease',
-  slow:   '250ms ease',
-  bounce: '300ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+export const shadow = {
+  raised: "0 2px 6px rgba(63,70,48,.06)",
+  overlay: "0 10px 28px rgba(63,70,48,.12)",
 } as const;
 
-/* ── Z-index ─────────────────────────────────────────────────── */
-export const zIndex = {
-  dropdown: 100,
-  sticky:   200,
-  overlay:  300,
-  modal:    400,
-  toast:    500,
+export const motion = {
+  state: "160ms ease-out",
+  buddy: "320ms cubic-bezier(.2,.8,.2,1)",
 } as const;
 
-/* ── CSS variable helpers ────────────────────────────────────── */
-export const token = {
-  bg:             'var(--cr-bg)',
-  bgSubtle:       'var(--cr-bg-subtle)',
-  surface:        'var(--cr-surface)',
-  surfaceRaised:  'var(--cr-surface-raised)',
-  surfaceOverlay: 'var(--cr-surface-overlay)',
-  border:         'var(--cr-border)',
-  borderSubtle:   'var(--cr-border-subtle)',
-  borderStrong:   'var(--cr-border-strong)',
-  text:           'var(--cr-text)',
-  textMuted:      'var(--cr-text-muted)',
-  textSubtle:     'var(--cr-text-subtle)',
-  primary:        'var(--cr-primary)',
-  primaryHover:   'var(--cr-primary-hover)',
-  primaryMuted:   'var(--cr-primary-muted)',
-  primaryRing:    'var(--cr-primary-ring)',
-  success:        'var(--cr-success)',
-  successMuted:   'var(--cr-success-muted)',
-  warning:        'var(--cr-warning)',
-  warningMuted:   'var(--cr-warning-muted)',
-  danger:         'var(--cr-danger)',
-  dangerMuted:    'var(--cr-danger-muted)',
-  info:           'var(--cr-info)',
-  infoMuted:      'var(--cr-info-muted)',
-  shadowSm:       'var(--cr-shadow-sm)',
-  shadowMd:       'var(--cr-shadow-md)',
-  shadowLg:       'var(--cr-shadow-lg)',
-  shadowPrimary:  'var(--cr-shadow-primary)',
-} as const;
+export const tapMin = 44;
+export const focusRing = "0 0 0 3px #A8BC72";
 
-/* ── Types ───────────────────────────────────────────────────── */
-export type CrToken       = keyof typeof token;
-export type CrSpacing     = keyof typeof spacing;
-export type CrRadius      = keyof typeof radii;
-export type CrFontSize    = keyof typeof typography.sizes;
-export type CrFontWeight  = keyof typeof typography.weights;
-export type CrTransition  = keyof typeof transitions;
-export type CrZIndex      = keyof typeof zIndex;
+/* ── Maskoten ───────────────────────────────────────────────────── */
 
-export type CrTheme = 'dark' | 'light';
+export type BuddyPose =
+  | "welcome"
+  | "focus"
+  | "reading"
+  | "explore"
+  | "puzzled"
+  | "cheer"
+  | "celebrate"
+  | "breathe"
+  | "determined"
+  | "hero";
 
-/** Set the active theme on <html> */
-export const setTheme = (theme: CrTheme): void => {
-  document.documentElement.setAttribute('data-theme', theme);
-};
+/**
+ * Poser som ännu inte är ritade. Behöver du en av dem: skeppa utan
+ * maskot hellre än att sätta dit en pose som betyder något annat.
+ */
+export const ORITADE_POSER = [
+  "waving",
+  "pointing",
+  "sleepy",
+  "duo",
+  "oops",
+] as const;
 
-/** Get the active theme */
-export const getTheme = (): CrTheme => {
-  return (document.documentElement.getAttribute('data-theme') as CrTheme) ?? 'dark';
-};
+/**
+ * Sökvägar till bilderna. Paketet levererar filerna i assets/, men en
+ * webbapp behöver dem under sin egen publika mapp. Kopiera dit dem och
+ * peka ut basen här om den inte är /assets.
+ */
+export function buddyPaths(bas = "/assets"): Record<BuddyPose, string> {
+  const rensad = bas.replace(/\/$/, "");
+  return {
+    welcome: `${rensad}/buddy-welcome.png`,
+    focus: `${rensad}/buddy-focus.png`,
+    reading: `${rensad}/buddy-reading.png`,
+    explore: `${rensad}/buddy-explore.png`,
+    puzzled: `${rensad}/buddy-puzzled.png`,
+    cheer: `${rensad}/buddy-cheer.png`,
+    celebrate: `${rensad}/buddy-celebrate.png`,
+    breathe: `${rensad}/buddy-breathe.png`,
+    determined: `${rensad}/buddy-determined.png`,
+    hero: `${rensad}/buddy-hero.png`,
+  };
+}
 
-/** Toggle between dark and light */
-export const toggleTheme = (): CrTheme => {
-  const next = getTheme() === 'dark' ? 'light' : 'dark';
-  setTheme(next);
-  return next;
-};
+export const buddy = buddyPaths();
+
+/** Storlekssteg: inline, i kort, helskärmstillstånd. */
+export const buddySize = { inline: 32, card: 64, state: 150 } as const;
+
+export type Svarslage = "idle" | "correct" | "wrong";
+
+export interface PoseLage {
+  svarslage?: Svarslage;
+  /** Minuter i pågående pass. Vid 45 tar pausen över. */
+  sessionMinuter?: number;
+  yta?: "signin" | "lesson" | "search" | "library" | "complete" | "empty";
+}
+
+/**
+ * En härledd väljare, så att ingen skärm plockar pose för hand. Ordningen
+ * är avsiktlig: ett svar som just avgetts väger tyngst, därefter att det
+ * är dags för paus, sist var i produkten man befinner sig.
+ *
+ * Returnerar null när ingen pose passar. Rendera då ingen maskot alls,
+ * hellre än en som betyder fel sak.
+ */
+export function valjPose(lage: PoseLage): BuddyPose | null {
+  if (lage.svarslage === "correct") return "cheer";
+  if (lage.svarslage === "wrong") return "determined";
+
+  if (typeof lage.sessionMinuter === "number" && lage.sessionMinuter >= 45) {
+    return "breathe";
+  }
+
+  switch (lage.yta) {
+    case "signin":
+      return "welcome";
+    case "lesson":
+      return "reading";
+    case "search":
+      return "explore";
+    case "library":
+      return "reading";
+    case "complete":
+      return "celebrate";
+    case "empty":
+      return "puzzled";
+    default:
+      return null;
+  }
+}

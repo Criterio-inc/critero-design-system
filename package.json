@@ -1,39 +1,33 @@
 {
   "name": "critero-design-system",
-  "version": "1.2.0",
-  "description": "Critero Design System — Tech & AI focused React component styles. Natural palette: forest green, sand, warm black.",
-  "keywords": ["design-system", "react", "css", "ai", "tech", "lucide"],
-  "author": "Critero-app-design",
+  "version": "2.0.0",
+  "description": "Critero Design System — Soft Sprout. Warm paper, sprout green, rounded geometry and a ghost mascot, for Critero's learning products.",
+  "keywords": ["design-system", "css", "design-tokens", "education", "critero"],
+  "author": "Criterio-inc",
   "license": "MIT",
-  "main": "index.js",
-  "module": "index.js",
-  "types": "index.d.ts",
+  "main": "index.ts",
+  "module": "index.ts",
+  "types": "index.ts",
   "files": [
     "critero-tokens.css",
     "critero-components.css",
     "theme.ts",
     "index.ts",
-    "index.d.ts",
+    "assets",
     "CLAUDE.md",
     "README.md"
   ],
   "exports": {
     ".": "./index.ts",
-    "./tokens":     "./critero-tokens.css",
+    "./tokens": "./critero-tokens.css",
     "./components": "./critero-components.css",
-    "./theme":      "./theme.ts",
-    "./critero-tokens.css":     "./critero-tokens.css",
+    "./theme": "./theme.ts",
+    "./critero-tokens.css": "./critero-tokens.css",
     "./critero-components.css": "./critero-components.css",
+    "./assets/*": "./assets/*",
     "./package.json": "./package.json"
   },
-  "peerDependencies": {
-    "react": ">=18.0.0",
-    "react-dom": ">=18.0.0"
-  },
-  "peerDependenciesMeta": {
-    "lucide-react": { "optional": true },
-    "lucide-react-motion": { "optional": true }
-  },
+  "sideEffects": ["*.css"],
   "devDependencies": {
     "typescript": "^5.0.0"
   },
@@ -42,8 +36,5 @@
     "url": "https://github.com/Criterio-inc/critero-design-system"
   },
   "homepage": "https://github.com/Criterio-inc/critero-design-system#readme",
-  "bugs": "https://github.com/Criterio-inc/critero-design-system/issues",
-  "scripts": {
-    "prepublishOnly": "echo 'Ready to publish critero-design-system'"
-  }
+  "bugs": "https://github.com/Criterio-inc/critero-design-system/issues"
 }

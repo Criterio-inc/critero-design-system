@@ -1,106 +1,202 @@
-# Critero Design System v1.2
+# Critero Design System v2 — Soft Sprout
 
-Tech & AI React component styles. Palette: forest green, sand, warm black.
+Varmt gräddpapper, groddgrönt som enda handlingsfärg, rundat överallt, och en maskot som
+reagerar på hur det går för den som lär sig. Systemet är ritat för Criteros utbildningsprodukter.
 
-## Install
+Kortversionen av reglerna ligger i `CLAUDE.md`. Lägg den filen i repot du bygger i, så följer
+Claude Code systemet utan att bli tillsagd varje gång.
 
-Distribueras via GitHub (inte npm-registret) — funkar i alla projekt, även moln-byggen:
+## Det här är en brytande version
+
+v2 delar inte ett enda tokennamn eller färgvärde med v1. Den gamla paletten, alltså skogsgrön,
+sand och varm svart med `--cr-`-prefix och mörkt tema, finns kvar på taggen `v1.2.0`.
+
+Projekt som redan installerat systemet påverkas inte förrän någon kör `npm update`, eftersom
+`package-lock.json` låser den commit installationen gjordes mot. Vill du frysa ett projekt på
+den gamla paletten:
+
+```bash
+npm install github:Criterio-inc/critero-design-system#v1.2.0
+```
+
+## Installera
 
 ```bash
 npm install github:Criterio-inc/critero-design-system
-npm install lucide-react-motion
 ```
 
-Uppdatera till senaste i ett projekt: `npm update critero-design-system`
+Ladda typsnitten. I Next.js:
 
-### Ren HTML (utan npm) — via CDN
+```tsx
+import { Nunito, Nunito_Sans, IBM_Plex_Mono } from "next/font/google";
+```
+
+I ren HTML:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Criterio-inc/critero-design-system@main/critero-tokens.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Criterio-inc/critero-design-system@main/critero-components.css">
+<link
+  href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
 ```
 
-## Setup
+Importera CSS i appens rot, tokens före komponenter:
 
-```tsx
-import 'critero-design-system/critero-tokens.css';
-import 'critero-design-system/critero-components.css';
-import { setTheme } from 'critero-design-system';
-setTheme('dark');
+```ts
+import "critero-design-system/tokens";
+import "critero-design-system/components";
 ```
 
-## Component classes
+Maskotens bilder ligger i `assets/`. En webbapp behöver dem under sin egen publika mapp:
 
-| Class | Usage |
-|-------|-------|
-| cr-btn cr-btn-primary | Primary button |
-| cr-btn cr-btn-secondary | Secondary button |
-| cr-btn cr-btn-ghost | Ghost button |
-| cr-btn cr-btn-danger | Danger button |
-| cr-btn-sm / cr-btn-lg | Size modifiers |
-| cr-input | Text input |
-| cr-input--error | Error state |
-| cr-label / cr-field / cr-hint / cr-error-msg | Form layout |
-| cr-badge cr-badge-{success,warning,danger,info,primary,neutral} | Status badges |
-| cr-card / cr-card-header / cr-card-body / cr-card-footer | Card layout |
-| cr-alert cr-alert-{info,success,warning,danger} | Alert banners |
-| cr-table | Data table |
-| cr-toggle / cr-toggle.on | Switch toggle |
-| cr-spinner | Loading spinner |
-| cr-skeleton | Shimmer skeleton |
-| cr-chat / cr-chat-msg--ai / cr-chat-msg--user | Chat UI |
-| cr-chat-bubble / cr-chat-bubble--user | Message bubbles |
-| cr-avatar-ai / cr-avatar-user | Avatars |
-| cr-typing / cr-typing-dot | Typing indicator |
-| cr-divider | Horizontal rule |
-
-## TypeScript
-
-```tsx
-import { token, colors, spacing, setTheme, toggleTheme } from 'critero-design-system';
-
-<div style={{ background: token.surface, color: token.text }} />
-
-setTheme('dark');
-toggleTheme();
-colors.primary.light  // '#3d6e50'
-spacing[4]            // '16px'
+```bash
+cp node_modules/critero-design-system/assets/*.png public/assets/
 ```
 
-## Token quick-reference
+Ligger de någon annanstans, peka ut basen med `buddyPaths("/min/mapp")`.
 
-| Token | Description |
-|-------|-------------|
-| --cr-bg | Page background |
-| --cr-surface | Cards, panels |
-| --cr-primary | Forest green accent |
-| --cr-text | Primary text |
-| --cr-text-muted | Secondary text |
-| --cr-text-subtle | Hints, placeholders, small print |
-| --cr-border | Default border |
-| --cr-space-4 | 16px (standard gap) |
-| --cr-radius-lg | 8px |
-| --cr-font | Space Grotesk |
-| --cr-font-mono | JetBrains Mono |
+## Färg
 
-## Palette
+| Token | Hex | Roll |
+|---|---|---|
+| `--paper` | #FFFDF7 | appbakgrund och kort |
+| `--oat` | #F4F2E8 | nedsänkta ytor, sidskal, infällda paneler |
+| `--sprout-100` | #EDF1DF | tonade paneler, chips, återkopplingsblock |
+| `--sprout-200` | #DCE3C6 | kantlinjer, avdelare, progressspår, avstängt |
+| `--sprout-400` | #A8BC72 | illustration, hovring, fokusring, online-prick |
+| `--sprout-600` | #7C8C46 | primär handling, progressfyllnad, klart |
+| `--sprout-800` | #5C6832 | nedtryckt, länkar på tonad yta |
+| `--ink` | #3F4630 | rubriker och brödtext |
+| `--ink-muted` | #5F6350 | sekundär text |
+| `--ink-faint` | #98957F | bildtext, metadata, platshållare |
+| `--hairline` | #E4DFCF | 1 px kantlinje mot paper |
+| `--blush-100/400/700` | | känsla, fel svar, destruktivt |
+| `--honey-100/400/700` | | tidspress och sviter |
+| `--sky-100/400/700` | | neutral information |
 
-| | Dark | Light |
-|-|------|-------|
-| Background | #0a0a09 | #f0ead8 |
-| Surface | #161614 | #faf6ed |
-| Primary | #4a8a62 | #3d6e50 |
-| Text | #e4dfc8 | #1a1a12 |
-| Text muted | #9c9a80 | #5a5848 |
-| Text subtle | #8f8c74 | #6e6a55 |
-| Danger | #c05848 | #8a3828 |
+En accent per yta. Grodd bär all primär handling och all progress. Texten ska aldrig vara
+ljusare än `--ink-faint` mot paper.
 
-## Contrast
+Två tokens finns för text som ligger *på* en tonad yta, där kontrasten räknas mot tonen och
+inte mot paper: `--on-blush` #A0503F och `--on-honey` #8A6718.
 
-Alla tre texttoner klarar WCAG AA (4,5:1) mot varje bakgrundston i sitt eget
-tema, `--cr-surface-overlay` inräknad. Lägsta värdet i systemet är subtle på
-overlay i mörkt tema: 4,52:1. Räkna om kontrasten innan du dämpar en textton,
-och lita inte på att en token bara bär dekor — `--cr-text-subtle` är
-placeholder-färg och placeholder är text.
+## Typografi
 
-MIT - Critero-app-design
+Nunito 700 och 800 för allt som förkunnar, alltså rubriker, siffror och knapptexter.
+Nunito Sans 400 och 600 för allt som förklarar. IBM Plex Mono bara för metadata, etiketter
+och kod, aldrig för meningar någon ska läsa.
+
+Skalan finns som tokens: `--text-display` 44, `--text-h1` 32, `--text-h2` 24, `--text-h3` 19,
+`--text-metric` 40, `--text-lead` 17, `--text-body` 15, `--text-small` 13,5,
+`--text-caption` 12,5, `--text-label` 11.
+
+Ingenting inne i en läryta går under 15 px utom mono-etiketter och bildtexter.
+
+## Mått och form
+
+Avstånd i 4 px-steg: 4, 8, 12, 16, 24, 32, 48, 64. Kortpadding 24, sektionsrytm 64,
+rutnätsmellanrum 16 tätt eller 24 normalt. Blanda aldrig 20 och 24 i samma vy.
+
+Radier: 8 fält, 12 kort, 16 infälld panel, 20 stor panel, 999 pilla. Allt interaktivt är en
+pilla. Inga fyrkantiga hörn någonstans.
+
+Höjd i tre steg: `--border-flat`, `--shadow-raised` vid hovring, `--shadow-overlay` för modal,
+popover och toast. Båda skuggorna är varmtonade.
+
+## Komponentklasser
+
+```html
+<!-- Knappar. Alla har min-height 44 och pilla-radie. -->
+<button class="cr-btn cr-btn-primary">Starta lektionen</button>
+<button class="cr-btn cr-btn-secondary">Avbryt</button>
+<button class="cr-btn cr-btn-ghost">Mer</button>
+<button class="cr-btn cr-btn-destructive">Ta bort</button>
+<button class="cr-btn cr-btn-primary cr-btn-sm">Liten</button>
+<button class="cr-btn cr-btn-primary cr-btn-lg">Stor uppmaning</button>
+
+<!-- Fält -->
+<div class="cr-field">
+  <label class="cr-label" for="svar">Ditt svar</label>
+  <input class="cr-input" id="svar" />
+  <p class="cr-hint">Ord eller siffror fungerar båda.</p>
+</div>
+
+<!-- Chips och märken -->
+<button class="cr-chip" aria-pressed="true">Alla</button>
+<span class="cr-badge cr-badge-level">Nivå 3</span>
+<span class="cr-badge cr-badge-streak">4 dagar</span>
+<span class="cr-badge cr-badge-duration">12 min</span>
+<span class="cr-badge cr-badge-due">Förfaller idag</span>
+
+<!-- Progress -->
+<div class="cr-progress"><div class="cr-progress-fyllnad" style="width:58%"></div></div>
+<div class="cr-ring" style="--cr-ring-procent:58"><div class="cr-ring-mitt">58%</div></div>
+
+<!-- Svarsalternativ -->
+<button class="cr-svar is-ratt">
+  <span class="cr-svar-token">A</span>
+  <span>Tre fjärdedelar</span>
+  <span class="cr-svar-status">Rätt</span>
+</button>
+<div class="cr-aterkoppling"><b>Ja!</b> Tre fjärdedelar är samma sak som 0,75.</div>
+
+<!-- Helskärmstillstånd -->
+<div class="cr-state">
+  <img class="cr-buddy cr-buddy-state cr-buddy-entre" src="/assets/buddy-celebrate.png" alt="" />
+  <p class="cr-state-titel">Kursen är klar</p>
+  <p class="cr-state-text">Du tog dig igenom alla nio stegen.</p>
+  <button class="cr-btn cr-btn-primary">Hämta ditt intyg</button>
+</div>
+```
+
+Övriga klasser: `cr-card`, `cr-panel`, `cr-tint`, `cr-stepper` med `cr-steg`, `cr-tabs` med
+`cr-tab`, `cr-avatar`, `cr-toast`, `cr-table`, `cr-skeleton`, `cr-container`, `cr-sektion`,
+`cr-grid`. Typografiklasser: `cr-display`, `cr-h1` till `cr-h3`, `cr-metric`, `cr-lead`,
+`cr-text`, `cr-small`, `cr-quote`, `cr-label-mono`, `cr-caption`.
+
+## Maskoten
+
+En figur med fast siluett: vitt spöke, olivfärgad mössa med ordmärket, rosiga kinder, svarta
+ögon. Poserna växlar, proportionerna och paletten gör det aldrig.
+
+Tio poser finns: welcome, focus, reading, explore, puzzled, cheer, celebrate, breathe,
+determined, hero. Fem är inte ritade än: waving, pointing, sleepy, duo, oops.
+
+Välj pose från tillstånd, aldrig för hand:
+
+```ts
+import { valjPose, buddy } from "critero-design-system";
+
+const pose = valjPose({ svarslage: "correct" }); // "cheer"
+const kalla = pose ? buddy[pose] : null; // null betyder: rendera ingen maskot
+```
+
+Ordningen i väljaren är avsiktlig. Ett svar som just avgetts väger tyngst, därefter att det är
+dags för paus efter 45 minuter, sist var i produkten man befinner sig. Returneras `null` ska
+ingen maskot renderas alls, hellre än en som betyder fel sak.
+
+En maskot per skärm, och bara när den bär betydelse. Cheer och celebrate används aldrig för
+något användaren inte förtjänat.
+
+## Mörkt läge
+
+Finns inte i v2. Specifikationen definierar ett ljust läge och slår fast att bakgrunden ska
+vara paper eller oat, aldrig ren vit och aldrig en gradient. Ett mörkt tema behöver ritas av
+någon som kan avgöra hur grodd, rodnad, honung och himmel ska bete sig mot en mörk yta. Att
+invertera värdena ger fel resultat.
+
+Projekt som i dag har en temaväxlare behöver alltså antingen vänta med v2 eller ta bort
+växlaren.
+
+## Vad som ligger var
+
+| Fil | Innehåll |
+|---|---|
+| `critero-tokens.css` | alla tokens som custom properties |
+| `critero-components.css` | komponentklasserna, kräver tokens |
+| `theme.ts` | samma värden typade, plus `valjPose()` och `buddyPaths()` |
+| `assets/` | maskotens tio poser |
+| `CLAUDE.md` | reglerna i kort form, att lägga i repot du bygger i |
+
+Källan är designhandoffen i `design_handoff_critero_design_system/`, där referensen ligger som
+`.dc.html` tillsammans med skärmbilder av varje avsnitt.
