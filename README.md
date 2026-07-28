@@ -1,4 +1,4 @@
-# Critero Design System v1.1
+# Critero Design System v1.2
 
 Tech & AI React component styles. Palette: forest green, sand, warm black.
 
@@ -76,6 +76,7 @@ spacing[4]            // '16px'
 | --cr-primary | Forest green accent |
 | --cr-text | Primary text |
 | --cr-text-muted | Secondary text |
+| --cr-text-subtle | Hints, placeholders, small print |
 | --cr-border | Default border |
 | --cr-space-4 | 16px (standard gap) |
 | --cr-radius-lg | 8px |
@@ -90,6 +91,16 @@ spacing[4]            // '16px'
 | Surface | #161614 | #faf6ed |
 | Primary | #4a8a62 | #3d6e50 |
 | Text | #e4dfc8 | #1a1a12 |
+| Text muted | #9c9a80 | #5a5848 |
+| Text subtle | #8f8c74 | #6e6a55 |
 | Danger | #c05848 | #8a3828 |
+
+## Contrast
+
+Alla tre texttoner klarar WCAG AA (4,5:1) mot varje bakgrundston i sitt eget
+tema, `--cr-surface-overlay` inräknad. Lägsta värdet i systemet är subtle på
+overlay i mörkt tema: 4,52:1. Räkna om kontrasten innan du dämpar en textton,
+och lita inte på att en token bara bär dekor — `--cr-text-subtle` är
+placeholder-färg och placeholder är text.
 
 MIT - Critero-app-design

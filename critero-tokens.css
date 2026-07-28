@@ -1,7 +1,10 @@
 /* ================================================================
-   CRITERO DESIGN SYSTEM v1.1
+   CRITERO DESIGN SYSTEM v1.2
    critero-tokens.css — Design Tokens
    Palett: Naturgrön · Sand · Varm svart
+
+   Alla texttoner klarar WCAG AA (4,5:1) mot varje bakgrundston
+   i sitt eget tema. Sänk dem inte utan att räkna om kontrasten.
    ================================================================ */
 
 /* ── Light Theme — Sand ──────────────────────────────────────── */
@@ -19,9 +22,9 @@
   --cr-border-subtle:    rgba(20, 18, 10, 0.06);
   --cr-border-strong:    rgba(20, 18, 10, 0.18);
 
-  --cr-text:             #1a1a12;
-  --cr-text-muted:       #5a5848;
-  --cr-text-subtle:      #9a9278;
+  --cr-text:             #1a1a12;   /* 14,55:1 mot --cr-bg */
+  --cr-text-muted:       #5a5848;   /*  5,97:1 mot --cr-bg */
+  --cr-text-subtle:      #6e6a55;   /*  4,53:1 mot --cr-bg — WCAG AA */
   --cr-text-on-primary:  #ffffff;
 
   /* Primary — Skogsgrön */
@@ -60,9 +63,9 @@
   --cr-border-subtle:    rgba(230, 224, 208, 0.04);
   --cr-border-strong:    rgba(230, 224, 208, 0.14);
 
-  --cr-text:             #e4dfc8;
-  --cr-text-muted:       #7a7860;
-  --cr-text-subtle:      #3d3d28;
+  --cr-text:             #e4dfc8;   /* 14,80:1 mot --cr-bg */
+  --cr-text-muted:       #9c9a80;   /*  6,93:1 mot --cr-bg */
+  --cr-text-subtle:      #8f8c74;   /*  5,82:1 mot --cr-bg — WCAG AA */
   --cr-text-on-primary:  #ffffff;
 
   /* Primary — Skogsgrön (ljusare för mörk bakgrund) */

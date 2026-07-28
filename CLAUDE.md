@@ -38,6 +38,7 @@ document.documentElement.setAttribute('data-theme', 'dark'); // eller 'light'
 | Primärfärg         | `var(--cr-primary)`      |
 | Primär text        | `var(--cr-text)`         |
 | Sekundär text      | `var(--cr-text-muted)`   |
+| Hjälptext, placeholder | `var(--cr-text-subtle)` |
 | Kantlinje          | `var(--cr-border)`       |
 | Avstånd (16px)     | `var(--cr-space-4)`      |
 | Radiekant (8px)    | `var(--cr-radius-lg)`    |
@@ -116,6 +117,8 @@ document.documentElement.setAttribute('data-theme', 'dark'); // eller 'light'
 ## Designprinciper
 
 1. **Aldrig hårdkoda färger** — använd alltid `var(--cr-*)` tokens
+   Alla tre texttoner klarar WCAG AA (4,5:1) mot varje bakgrundston i sitt
+   tema. Dämpar du en textton lokalt, räkna om kontrasten först.
 2. **4 px-grid** — avstånd alltid i multiplar: space-1(4) space-2(8) space-3(12) space-4(16)…
 3. **Typografi** — `var(--cr-font)` för all UI, `var(--cr-font-mono)` för kod/nummer
 4. **Ikoner** — använd `lucide-react`, storlek 14–16px i knappar, 18–20px standalone

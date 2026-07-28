@@ -1,5 +1,5 @@
 /**
- * CRITERO DESIGN SYSTEM v1.1
+ * CRITERO DESIGN SYSTEM v1.2
  * theme.ts — TypeScript token constants + types
  *
  * Usage:
@@ -34,8 +34,8 @@ export const colors = {
   text: {
     dark:   '#e4dfc8',
     light:  '#1a1a12',
-    muted:  { dark: '#7a7860', light: '#5a5848' },
-    subtle: { dark: '#3d3d28', light: '#9a9278' },
+    muted:  { dark: '#9c9a80', light: '#5a5848' },
+    subtle: { dark: '#8f8c74', light: '#6e6a55' },
   },
   /* Semantic */
   success: { dark: '#6aaa50', light: '#4a7a35' },
