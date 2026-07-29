@@ -163,10 +163,10 @@
   color: var(--paper);
 }
 .cr-btn-primary:hover:not(:disabled) {
-  background: #68763a;
+  background: #5c6934;
 }
 .cr-btn-primary:active:not(:disabled) {
-  background: var(--sprout-800);
+  background: #4e5a2c;
 }
 
 .cr-btn-secondary {
@@ -176,7 +176,7 @@
   font-weight: 700;
 }
 .cr-btn-secondary:hover:not(:disabled) {
-  background: #f4f7ea;
+  background: var(--sprout-100);
 }
 
 .cr-btn-ghost {
@@ -194,7 +194,7 @@
   color: var(--on-blush);
 }
 .cr-btn-destructive:hover:not(:disabled) {
-  background: #f7d6d0;
+  background: #f6d3cd;
 }
 
 /* På en yta som redan är rodnad blir den destruktiva knappen fylld. */

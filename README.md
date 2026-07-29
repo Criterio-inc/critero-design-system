@@ -1,4 +1,8 @@
-# Critero Design System v2 — Soft Sprout
+# Critero Design System — Soft Sprout
+
+> Den här grenen gäller ENBART Förändringskompassen. Alla andra Critero-projekt
+> använder husets system på `main`, alltså skogsgrön, sand och Space Grotesk.
+> Installeras med `github:Criterio-inc/critero-design-system#soft-sprout`.
 
 Varmt gräddpapper, groddgrönt som enda handlingsfärg, rundat överallt, och en maskot som
 reagerar på hur det går för den som lär sig. Systemet är ritat för Criteros utbildningsprodukter.
@@ -6,23 +10,23 @@ reagerar på hur det går för den som lär sig. Systemet är ritat för Critero
 Kortversionen av reglerna ligger i `CLAUDE.md`. Lägg den filen i repot du bygger i, så följer
 Claude Code systemet utan att bli tillsagd varje gång.
 
-## Det här är en brytande version
+## Förhållandet till husets system
 
-v2 delar inte ett enda tokennamn eller färgvärde med v1. Den gamla paletten, alltså skogsgrön,
-sand och varm svart med `--cr-`-prefix och mörkt tema, finns kvar på taggen `v1.2.0`.
+Soft Sprout och husets system är två skilda designspråk som lever i samma repo på
+var sin gren. De delar inte ett enda tokennamn eller färgvärde.
 
-Projekt som redan installerat systemet påverkas inte förrän någon kör `npm update`, eftersom
-`package-lock.json` låser den commit installationen gjordes mot. Vill du frysa ett projekt på
-den gamla paletten:
+| Gren | System | Används av |
+|---|---|---|
+| `main` | Skogsgrön, sand, Space Grotesk, ljust och mörkt tema | alla Critero-projekt |
+| `soft-sprout` | Soft Sprout, ljust läge, maskot | enbart Förändringskompassen |
 
-```bash
-npm install github:Criterio-inc/critero-design-system#v1.2.0
-```
+Standardinstallationen ger husets system. Soft Sprout måste väljas aktivt, vilket är
+meningen: ett projekt som glömmer att peka ut gren ska inte råka byta designspråk.
 
 ## Installera
 
 ```bash
-npm install github:Criterio-inc/critero-design-system
+npm install github:Criterio-inc/critero-design-system#soft-sprout
 ```
 
 Ladda typsnitten. I Next.js:
@@ -64,11 +68,11 @@ Ligger de någon annanstans, peka ut basen med `buddyPaths("/min/mapp")`.
 | `--sprout-100` | #EDF1DF | tonade paneler, chips, återkopplingsblock |
 | `--sprout-200` | #DCE3C6 | kantlinjer, avdelare, progressspår, avstängt |
 | `--sprout-400` | #A8BC72 | illustration, hovring, fokusring, online-prick |
-| `--sprout-600` | #7C8C46 | primär handling, progressfyllnad, klart |
+| `--sprout-600` | #6A783C | primär handling, progressfyllnad, klart |
 | `--sprout-800` | #5C6832 | nedtryckt, länkar på tonad yta |
 | `--ink` | #3F4630 | rubriker och brödtext |
 | `--ink-muted` | #5F6350 | sekundär text |
-| `--ink-faint` | #98957F | bildtext, metadata, platshållare |
+| `--ink-faint` | #6D6B5B | bildtext, metadata, platshållare |
 | `--hairline` | #E4DFCF | 1 px kantlinje mot paper |
 | `--blush-100/400/700` | | känsla, fel svar, destruktivt |
 | `--honey-100/400/700` | | tidspress och sviter |

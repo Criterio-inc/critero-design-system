@@ -21,25 +21,25 @@
   --sprout-100: #edf1df; /* tonade paneler, chips, återkopplingsblock */
   --sprout-200: #dce3c6; /* kantlinjer, avdelare, progressspår, avstängt */
   --sprout-400: #a8bc72; /* illustration, hovring, fokusring, online-prick */
-  --sprout-600: #7c8c46; /* primär handling, progressfyllnad, klart */
+  --sprout-600: #6a783c; /* primär handling, progressfyllnad, klart */
   --sprout-800: #5c6832; /* nedtryckt, länkar på tonad yta */
 
   /* ── Text ───────────────────────────────────────────────────── */
   --ink: #3f4630; /* rubriker och brödtext */
   --ink-muted: #5f6350; /* sekundär text */
-  --ink-faint: #98957f; /* bildtext, metadata, platshållare */
+  --ink-faint: #6d6b5b; /* bildtext, metadata, platshållare */
   --hairline: #e4dfcf; /* 1 px kantlinje mot paper */
 
   /* ── Rodnad: känsla och destruktivt ─────────────────────────── */
   --blush-100: #fbe3df;
   --blush-400: #f0a79c;
-  --blush-700: #c4675a;
+  --blush-700: #ae5b50;
   --blush-ink: #8a4335;
 
   /* ── Honung: tidspress och sviter ───────────────────────────── */
   --honey-100: #fbf0d6;
   --honey-400: #e8c46a;
-  --honey-700: #9a7420;
+  --honey-700: #8a6718;
 
   /* ── Himmel: neutral information ────────────────────────────── */
   --sky-100: #e6edf2;

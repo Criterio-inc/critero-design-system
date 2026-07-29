@@ -18,22 +18,22 @@ export const color = {
   sprout100: "#EDF1DF",
   sprout200: "#DCE3C6",
   sprout400: "#A8BC72",
-  sprout600: "#7C8C46",
+  sprout600: "#6A783C",
   sprout800: "#5C6832",
 
   ink: "#3F4630",
   inkMuted: "#5F6350",
-  inkFaint: "#98957F",
+  inkFaint: "#6D6B5B",
   hairline: "#E4DFCF",
 
   blush100: "#FBE3DF",
   blush400: "#F0A79C",
-  blush700: "#C4675A",
+  blush700: "#AE5B50",
   blushInk: "#8A4335",
 
   honey100: "#FBF0D6",
   honey400: "#E8C46A",
-  honey700: "#9A7420",
+  honey700: "#8A6718",
 
   sky100: "#E6EDF2",
   sky400: "#9FB7C6",
