@@ -1,147 +1,159 @@
 /* ================================================================
-   CRITERO DESIGN SYSTEM v2 — Soft Sprout
-   critero-tokens.css
+   CRITERO DESIGN SYSTEM v1.2
+   critero-tokens.css — Design Tokens
+   Palett: Naturgrön · Sand · Varm svart
 
-   Varmt gräddpapper, groddgrönt som enda handlingsfärg, rundat
-   överallt. Systemet är ritat för en utbildningsprodukt med en
-   maskot som reagerar på hur det går för den som lär sig.
-
-   Ett ljust läge. Specifikationen definierar inget mörkt tema, och
-   bakgrunden ska vara paper eller oat, aldrig ren vit och aldrig en
-   gradient. Vill du ha mörkt läge behöver paletten ritas, inte
-   gissas fram.
+   Alla texttoner klarar WCAG AA (4,5:1) mot varje bakgrundston
+   i sitt eget tema. Sänk dem inte utan att räkna om kontrasten.
    ================================================================ */
 
-:root {
-  /* ── Yta ────────────────────────────────────────────────────── */
-  --paper: #fffdf7; /* appbakgrund och kort */
-  --oat: #f4f2e8; /* nedsänkta ytor, sidskal, infällda paneler */
-
-  /* ── Grodd: all primär handling och all progress ────────────── */
-  --sprout-100: #edf1df; /* tonade paneler, chips, återkopplingsblock */
-  --sprout-200: #dce3c6; /* kantlinjer, avdelare, progressspår, avstängt */
-  --sprout-400: #a8bc72; /* illustration, hovring, fokusring, online-prick */
-  --sprout-600: #7c8c46; /* primär handling, progressfyllnad, klart */
-  --sprout-800: #5c6832; /* nedtryckt, länkar på tonad yta */
-
-  /* ── Text ───────────────────────────────────────────────────── */
-  --ink: #3f4630; /* rubriker och brödtext */
-  --ink-muted: #5f6350; /* sekundär text */
-  --ink-faint: #98957f; /* bildtext, metadata, platshållare */
-  --hairline: #e4dfcf; /* 1 px kantlinje mot paper */
-
-  /* ── Rodnad: känsla och destruktivt ─────────────────────────── */
-  --blush-100: #fbe3df;
-  --blush-400: #f0a79c;
-  --blush-700: #c4675a;
-  --blush-ink: #8a4335;
-
-  /* ── Honung: tidspress och sviter ───────────────────────────── */
-  --honey-100: #fbf0d6;
-  --honey-400: #e8c46a;
-  --honey-700: #9a7420;
-
-  /* ── Himmel: neutral information ────────────────────────────── */
-  --sky-100: #e6edf2;
-  --sky-400: #9fb7c6;
-  --sky-700: #4e6a7d;
-
-  /* Textnyanser avsedda att ligga PÅ respektive tonad yta. De skiljer
-     sig från 700-tonerna ovan eftersom kontrasten räknas mot den
-     tonade bakgrunden och inte mot paper. */
-  --on-blush: #a0503f;
-  --on-honey: #8a6718;
-
-  /* ── Typsnitt ───────────────────────────────────────────────── */
-  /* Nunito 700/800 för allt som förkunnar: rubriker, siffror,
-     knapptexter. Nunito Sans 400/600 för allt som förklarar.
-     IBM Plex Mono bara för metadata, etiketter och kod, aldrig för
-     meningar någon ska läsa. */
-  --font-display: "Nunito", system-ui, sans-serif;
-  --font-body: "Nunito Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-
-  /* ── Typskala ───────────────────────────────────────────────── */
-  --text-display: 44px;
-  --text-h1: 32px;
-  --text-h2: 24px;
-  --text-h3: 19px;
-  --text-metric: 40px;
-  --text-lead: 17px;
-  --text-body: 15px;
-  --text-small: 13.5px;
-  --text-caption: 12.5px;
-  --text-label: 11px;
-  --text-mono-caption: 10.5px;
-
-  --leading-display: 1.05;
-  --leading-h1: 1.15;
-  --leading-h2: 1.25;
-  --leading-h3: 1.3;
-  --leading-lead: 1.6;
-  --leading-body: 1.7;
-
-  --tracking-display: -0.02em;
-  --tracking-h1: -0.01em;
-  --tracking-label: 0.1em;
-
-  /* ── Avstånd, 4 px-bas ──────────────────────────────────────── */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-
-  /* Kortpadding 24, sektionsrytm 64. Blanda aldrig 20 och 24 i samma
-     vy. */
-  --pad-card: var(--space-6);
-  --rytm-sektion: var(--space-16);
-
-  /* ── Form ───────────────────────────────────────────────────── */
-  --radius-input: 8px;
-  --radius-card: 12px;
-  --radius-inset: 16px;
-  --radius-panel: 20px;
-  --radius-pill: 999px;
-
-  /* ── Höjd, varmtonad och mjuk ───────────────────────────────── */
-  --border-flat: 1px solid var(--hairline);
-  --border-raised: 1px solid #e9e4d4;
-  --shadow-raised: 0 2px 6px rgba(63, 70, 48, 0.06);
-  --shadow-overlay: 0 10px 28px rgba(63, 70, 48, 0.12);
-
-  /* ── Rörelse ────────────────────────────────────────────────── */
-  --motion-state: 160ms ease-out;
-  --motion-buddy: 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
-
-  /* ── Interaktion ────────────────────────────────────────────── */
-  --focus-ring: 0 0 0 3px var(--sprout-400);
-  --focus-offset: 2px;
-  --tap-min: 44px;
-
-  /* ── Maskotens storlekssteg ─────────────────────────────────── */
-  --buddy-inline: 32px;
-  --buddy-card: 64px;
-  --buddy-state: 150px;
-
-  /* ── Layout ─────────────────────────────────────────────────── */
-  --container-max: 1280px;
-  --container-gutter: 40px;
-  --measure: 68ch;
-
+/* ── Light Theme — Sand ──────────────────────────────────────── */
+:root,
+[data-theme="light"] {
   color-scheme: light;
+
+  --cr-bg:               #f0ead8;
+  --cr-bg-subtle:        #e8dfc8;
+  --cr-surface:          #faf6ed;
+  --cr-surface-raised:   #f2ebe0;
+  --cr-surface-overlay:  #faf6ed;
+
+  --cr-border:           rgba(20, 18, 10, 0.10);
+  --cr-border-subtle:    rgba(20, 18, 10, 0.06);
+  --cr-border-strong:    rgba(20, 18, 10, 0.18);
+
+  --cr-text:             #1a1a12;   /* 14,55:1 mot --cr-bg */
+  --cr-text-muted:       #5a5848;   /*  5,97:1 mot --cr-bg */
+  --cr-text-subtle:      #6e6a55;   /*  4,53:1 mot --cr-bg — WCAG AA */
+  --cr-text-on-primary:  #ffffff;
+
+  /* Primary — Skogsgrön */
+  --cr-primary:          #3d6e50;
+  --cr-primary-hover:    #2e5540;
+  --cr-primary-muted:    rgba(61, 110, 80, 0.10);
+  --cr-primary-ring:     rgba(61, 110, 80, 0.25);
+
+  /* Semantisk — naturliga toner */
+  --cr-success:          #4a7a35;
+  --cr-success-muted:    rgba(74, 122, 53, 0.10);
+  --cr-warning:          #a07828;
+  --cr-warning-muted:    rgba(160, 120, 40, 0.10);
+  --cr-danger:           #8a3828;
+  --cr-danger-muted:     rgba(138, 56, 40, 0.10);
+  --cr-info:             #3a6878;
+  --cr-info-muted:       rgba(58, 104, 120, 0.10);
+
+  --cr-shadow-sm:        0 1px 3px rgba(20, 18, 10, 0.08);
+  --cr-shadow-md:        0 4px 14px rgba(20, 18, 10, 0.10);
+  --cr-shadow-lg:        0 8px 28px rgba(20, 18, 10, 0.14);
+  --cr-shadow-primary:   0 4px 16px rgba(61, 110, 80, 0.25);
 }
 
-/* Under 768 px sjunker maskoten ett steg och sektionsrytmen dras in.
-   Träffytorna är kvar på 44 px i alla brytpunkter. */
-@media (max-width: 767px) {
-  :root {
-    --buddy-card: 48px;
-    --buddy-state: 120px;
-    --rytm-sektion: 40px;
-    --container-gutter: 20px;
-  }
+/* ── Dark Theme — Varm svart ─────────────────────────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --cr-bg:               #0a0a09;
+  --cr-bg-subtle:        #101010;
+  --cr-surface:          #161614;
+  --cr-surface-raised:   #1d1d1a;
+  --cr-surface-overlay:  #252520;
+
+  --cr-border:           rgba(230, 224, 208, 0.08);
+  --cr-border-subtle:    rgba(230, 224, 208, 0.04);
+  --cr-border-strong:    rgba(230, 224, 208, 0.14);
+
+  --cr-text:             #e4dfc8;   /* 14,80:1 mot --cr-bg */
+  --cr-text-muted:       #9c9a80;   /*  6,93:1 mot --cr-bg */
+  --cr-text-subtle:      #8f8c74;   /*  5,82:1 mot --cr-bg — WCAG AA */
+  --cr-text-on-primary:  #ffffff;
+
+  /* Primary — Skogsgrön (ljusare för mörk bakgrund) */
+  --cr-primary:          #4a8a62;
+  --cr-primary-hover:    #5fa878;
+  --cr-primary-muted:    rgba(74, 138, 98, 0.14);
+  --cr-primary-ring:     rgba(74, 138, 98, 0.30);
+
+  /* Semantisk */
+  --cr-success:          #6aaa50;
+  --cr-success-muted:    rgba(106, 170, 80, 0.12);
+  --cr-warning:          #d4a030;
+  --cr-warning-muted:    rgba(212, 160, 48, 0.12);
+  --cr-danger:           #c05848;
+  --cr-danger-muted:     rgba(192, 88, 72, 0.12);
+  --cr-info:             #5a9aaa;
+  --cr-info-muted:       rgba(90, 154, 170, 0.12);
+
+  --cr-shadow-sm:        0 1px 3px rgba(0, 0, 0, 0.40);
+  --cr-shadow-md:        0 4px 14px rgba(0, 0, 0, 0.50);
+  --cr-shadow-lg:        0 8px 28px rgba(0, 0, 0, 0.60);
+  --cr-shadow-primary:   0 4px 16px rgba(74, 138, 98, 0.30);
+}
+
+/* ── Invariant tokens (tema-agnostiska) ──────────────────────── */
+:root {
+  /* Typography */
+  --cr-font:       'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --cr-font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Font size scale */
+  --cr-size-xs:    11px;
+  --cr-size-sm:    13px;
+  --cr-size-base:  14px;
+  --cr-size-md:    16px;
+  --cr-size-lg:    18px;
+  --cr-size-xl:    20px;
+  --cr-size-2xl:   24px;
+  --cr-size-3xl:   30px;
+  --cr-size-4xl:   36px;
+  --cr-size-5xl:   48px;
+
+  /* Line heights */
+  --cr-leading-none:     1;
+  --cr-leading-tight:    1.2;
+  --cr-leading-snug:     1.375;
+  --cr-leading-normal:   1.5;
+  --cr-leading-relaxed:  1.65;
+
+  /* Font weights */
+  --cr-weight-regular:   400;
+  --cr-weight-medium:    500;
+  --cr-weight-semibold:  600;
+  --cr-weight-bold:      700;
+
+  /* Spacing — 4 px base */
+  --cr-space-1:    4px;
+  --cr-space-2:    8px;
+  --cr-space-3:    12px;
+  --cr-space-4:    16px;
+  --cr-space-5:    20px;
+  --cr-space-6:    24px;
+  --cr-space-8:    32px;
+  --cr-space-10:   40px;
+  --cr-space-12:   48px;
+  --cr-space-16:   64px;
+  --cr-space-20:   80px;
+  --cr-space-24:   96px;
+
+  /* Border radius */
+  --cr-radius-sm:   4px;
+  --cr-radius-md:   6px;
+  --cr-radius-lg:   8px;
+  --cr-radius-xl:   12px;
+  --cr-radius-2xl:  16px;
+  --cr-radius-3xl:  24px;
+  --cr-radius-full: 9999px;
+
+  /* Transitions */
+  --cr-ease-fast:    100ms ease;
+  --cr-ease-normal:  150ms ease;
+  --cr-ease-slow:    250ms ease;
+  --cr-ease-bounce:  300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Z-index */
+  --cr-z-dropdown:  100;
+  --cr-z-sticky:    200;
+  --cr-z-overlay:   300;
+  --cr-z-modal:     400;
+  --cr-z-toast:     500;
 }

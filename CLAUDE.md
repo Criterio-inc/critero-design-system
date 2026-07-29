@@ -1,54 +1,147 @@
-# Critero — Soft Sprout design system
+# Critero Design System — Claude Code Guide
 
-Följ det här systemet för all UI i repot. Tokens ligger i `critero-tokens.css` och `theme.ts`,
-komponentklasserna i `critero-components.css`. Hela specifikationen står i `README.md`.
+## Setup
 
-## Icke förhandlingsbart
+```bash
+# Installera designsystemet från GitHub (funkar i alla projekt, även moln-byggen)
+npm install github:Criterio-inc/critero-design-system
 
-- Bakgrunden är `paper` #FFFDF7 eller `oat` #F4F2E8. Aldrig ren vit, aldrig en gradient.
-- Typsnitt: Nunito 700/800 för rubriker, siffror och knapptexter. Nunito Sans för brödtext.
-  IBM Plex Mono bara för metadata och kod. Inga andra familjer.
-- `sprout-600` #7C8C46 är den enda primära handlingsfärgen. En accent per yta.
-  Blush är känsla och destruktivt, honey är tidspress och sviter, sky är neutral information.
-- Allt interaktivt är en pilla med `min-height: 44px` och en fokusring på 3 px `#A8BC72`
-  vid 2 px offset. Behållare har radie 12, 16 eller 20. Inga fyrkantiga hörn.
-- Avstånd i 4 px-steg: 4, 8, 12, 16, 24, 32, 48, 64. Kortpadding 24, sektionsrytm 64.
-  Blanda aldrig 20 och 24 i samma vy.
-- Brödtext 15 px med radavstånd 1,7 och `text-wrap: pretty`. Ingenting i en läryta går under
-  15 px utom mono-etiketter och bildtexter.
-- Skuggor i två steg: raised vid hovring, overlay för modal, popover och toast. Båda varmtonade.
-- Övergångar: 160 ms ease-out för tillstånd, 320 ms cubic-bezier(.2,.8,.2,1) för maskotens
-  entré. Respektera alltid `prefers-reduced-motion`.
+# Google Fonts (i HTML-head)
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-## Maskoten
+# Tokens (importera alltid först)
+import 'critero-design-system/critero-tokens.css';
+import 'critero-design-system/critero-components.css';
 
-Critero är en figur med tio fasta poser i `assets/`, adresserade genom `buddy` i `theme.ts`.
+# Lucide icons — välj ett av:
+npm install lucide-react          # standard, statiska ikoner
+npm install lucide-react-motion   # drop-in replacement med hover-animationer
 
-- En maskot per skärm, och bara när den bär betydelse. Inga dekorativa maskotar.
-- Välj pose från tillstånd, aldrig för hand. Använd `valjPose()` i `theme.ts`:
-  rätt svar → cheer, fel eller nytt försök → determined, tomt läge eller hjälp → puzzled,
-  sökning → explore, pass igång → focus, 45 minuter passerade → breathe,
-  kurs klar → celebrate, inloggning → welcome, lektionsintro → reading.
-- Storlekar: 32 inline, 44–64 i kort, 120–200 i helskärmstillstånd. Färga aldrig om, konturera,
-  spegelvänd, sträck eller skugga bilden. Lägg den aldrig på ett foto, en mättad yta eller i en
-  datatabell.
-- `alt=""`. Maskoten är dekorativ, texten bär budskapet.
-- Poserna waving, pointing, sleepy, duo och oops är inte ritade än. Skeppa utan maskot hellre
-  än att sätta dit fel pose.
+import { Sparkles, Bot, User, AlertCircle } from 'lucide-react';
+# eller:
+import { Sparkles, Bot, User, AlertCircle } from 'lucide-react-motion';
+```
 
-## Tonfall
+## Tema
 
-Varmt, enkelt, du-tilltal, korta meningar. Uppmuntra ansträngning, inte begåvning
-("Den där gick förlorad, du har två försök kvar"). Aldrig läxa upp, aldrig mer än ett
-utropstecken per skärm, inga emojier. Fira bara det någon faktiskt förtjänat.
+Sätt tema på `<html>` elementet:
+```jsx
+document.documentElement.setAttribute('data-theme', 'dark'); // eller 'light'
+```
 
-## Tillgänglighet
+## CSS-variabler — snabbreferens
 
-AA-kontrast som minimum för varje kombination av text och bakgrund. 44 px träffytor i alla
-brytpunkter. Återkoppling efter ett svar tar emot fokus. Status bärs aldrig av färgen ensam,
-ordet står alltid i märket.
+| Syfte              | Token                    |
+|--------------------|--------------------------|
+| Sidbakgrund        | `var(--cr-bg)`           |
+| Kortbakgrund       | `var(--cr-surface)`      |
+| Primärfärg         | `var(--cr-primary)`      |
+| Primär text        | `var(--cr-text)`         |
+| Sekundär text      | `var(--cr-text-muted)`   |
+| Hjälptext, placeholder | `var(--cr-text-subtle)` |
+| Kantlinje          | `var(--cr-border)`       |
+| Avstånd (16px)     | `var(--cr-space-4)`      |
+| Radiekant (8px)    | `var(--cr-radius-lg)`    |
+| Rubrikfont         | `var(--cr-font)`         |
+| Kodfont            | `var(--cr-font-mono)`    |
 
-## Mörkt läge
+## Komponentklasser
 
-Finns inte. Specifikationen definierar ett ljust läge och slår fast att bakgrunden ska vara
-paper eller oat. Bygg inte ett mörkt tema genom att invertera, det behöver ritas.
+```jsx
+{/* Knappar */}
+<button className="cr-btn cr-btn-primary">Spara</button>
+<button className="cr-btn cr-btn-secondary">Avbryt</button>
+<button className="cr-btn cr-btn-ghost">Mer</button>
+<button className="cr-btn cr-btn-danger">Ta bort</button>
+<button className="cr-btn cr-btn-primary cr-btn-sm">Liten</button>
+<button className="cr-btn cr-btn-primary cr-btn-lg">Stor</button>
+
+{/* Formulär */}
+<div className="cr-field">
+  <label className="cr-label">E-post</label>
+  <input className="cr-input" placeholder="namn@företag.se" />
+  <div className="cr-hint">Valfri hjälptext</div>
+</div>
+<input className="cr-input cr-input--error" />
+<div className="cr-error-msg">Felmeddelande</div>
+<select className="cr-input cr-select">…</select>
+
+{/* Badges */}
+<span className="cr-badge cr-badge-success">Aktiv</span>
+<span className="cr-badge cr-badge-danger">Fel</span>
+<span className="cr-badge cr-badge-warning">Varning</span>
+<span className="cr-badge cr-badge-info">Info</span>
+<span className="cr-badge cr-badge-primary">Primary</span>
+<span className="cr-badge cr-badge-neutral">Neutral</span>
+
+{/* Kort */}
+<div className="cr-card">
+  <div className="cr-card-header">Titel</div>
+  <div className="cr-card-body">Innehåll</div>
+  <div className="cr-card-footer">Footer</div>
+</div>
+
+{/* Alerts */}
+<div className="cr-alert cr-alert-success"><CheckCircle size={16} />Klart!</div>
+<div className="cr-alert cr-alert-danger"><AlertCircle size={16} />Fel!</div>
+<div className="cr-alert cr-alert-warning"><AlertTriangle size={16} />OBS!</div>
+<div className="cr-alert cr-alert-info"><Info size={16} />Info</div>
+
+{/* Tabell */}
+<table className="cr-table">
+  <thead><tr><th>Kolumn</th></tr></thead>
+  <tbody><tr><td>Värde</td></tr></tbody>
+</table>
+
+{/* Toggle */}
+<div className={`cr-toggle${enabled ? ' on' : ''}`} onClick={toggle} />
+
+{/* Laddning */}
+<div className="cr-spinner" />
+<div className="cr-skeleton" style={{ height: 16, width: '60%' }} />
+
+{/* AI Chat */}
+<div className="cr-chat-msg cr-chat-msg--ai">
+  <div className="cr-avatar cr-avatar-ai"><Bot size={14} /></div>
+  <div className="cr-chat-bubble">AI-svar…</div>
+</div>
+<div className="cr-chat-msg cr-chat-msg--user">
+  <div className="cr-avatar cr-avatar-user"><User size={14} /></div>
+  <div className="cr-chat-bubble cr-chat-bubble--user">Fråga</div>
+</div>
+<div className="cr-typing">
+  <div className="cr-typing-dot"/><div className="cr-typing-dot"/><div className="cr-typing-dot"/>
+</div>
+```
+
+## Designprinciper
+
+1. **Aldrig hårdkoda färger** — använd alltid `var(--cr-*)` tokens
+   Alla tre texttoner klarar WCAG AA (4,5:1) mot varje bakgrundston i sitt
+   tema. Dämpar du en textton lokalt, räkna om kontrasten först.
+2. **4 px-grid** — avstånd alltid i multiplar: space-1(4) space-2(8) space-3(12) space-4(16)…
+3. **Typografi** — `var(--cr-font)` för all UI, `var(--cr-font-mono)` för kod/nummer
+4. **Ikoner** — använd `lucide-react`, storlek 14–16px i knappar, 18–20px standalone
+5. **Täthet** — balanserad: card-padding 20px, form-gap 16px, section-gap 32–48px
+6. **Dokument-output** — ljus bakgrund, Georgia/serif brödtext, minimal färganvändning
+
+## Spacing-referens (vanligaste)
+
+```
+--cr-space-2  →  8px   (gap mellan ikon och text i knappar)
+--cr-space-3  → 12px   (padding i badges, chips)
+--cr-space-4  → 16px   (standard formulär-gap, card-padding inre)
+--cr-space-5  → 20px   (card-body padding)
+--cr-space-6  → 24px   (sektion-internt gap)
+--cr-space-8  → 32px   (gap mellan sektioner)
+--cr-space-10 → 40px   (sidmarginaler kompakt)
+--cr-space-12 → 48px   (sidmarginaler standard)
+```
+
+## Dokument-output (docx/pptx/pdf)
+
+- Bakgrund: **vit** (#ffffff)
+- Rubrik 1: Georgia 26px 700 · Rubrik 2: 18px 700 · Brödtext: 12px 400
+- Accentfärg `#3d6e50` används **max 10%** av ytan
+- Tabellhuvud: `#1a1a12` bakgrund, sand text (`#f0ead8`)
+- Alternativa rader: `rgba(61,110,80,0.05)`
